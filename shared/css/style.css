@@ -1,41 +1,255 @@
-/* ===================================
-   ぴにょぐらむ撮影会 - Appleデザインシステム版
-   =================================== */
+/* ==============================================================
+   ぴにょぐらむ撮影会 - フロントエンドデザインシステム
+   カラーパレット / タイポグラフィ / レイアウトトークン
+   ==============================================================
+*/
 
-/* リセット & 基本設定 */
-* {
+/* リセット & 基本設定 -------------------------------------------------- */
+*, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-
-/* CSS変数 - Apple Design System */
-:root {
-    --primary: #C67DFF;
-    --accent: #FF2D55;
-    --secondary: #5856D6;
-    --gray-900: #000000;
-    --gray-700: #2C2C2E;
-    --gray-600: #3A3A3C;
-    --gray-50: #F2F2F7;
-    --gradient-main: linear-gradient(135deg, #C67DFF, #5856D6);
-    --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 6px rgba(0,0,0,0.04);
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
 }
 
-/* ベーススタイル */
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 
-                 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
-    background: #F5F5F5;
-    color: #000000;
-    line-height: 1.47059;
-    font-size: 17px;
+    font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont,
+        'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-900);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     margin: 0;
     padding: 0;
-    text-align: center; /* 子要素の中央配置を確実にする */
+}
+
+/* CSS カラートークン -------------------------------------------------- */
+:root {
+    /* メインカラー */
+    --primary: #FF69B4;
+    --primary-light: #FFB6DB;
+    --primary-dark: #E1559B;
+
+    /* サブカラー */
+    --secondary: #8B4FFF;
+    --accent: #FFD700;
+
+    /* ニュートラル */
+    --white: #FFFFFF;
+    --gray-100: #F7F8FA;
+    --gray-200: #E9ECEF;
+    --gray-300: #DEE2E6;
+    --gray-400: #CED4DA;
+    --gray-500: #ADB5BD;
+    --gray-600: #6C757D;
+    --gray-700: #495057;
+    --gray-800: #343A40;
+    --gray-900: #212529;
+    --black: #000000;
+
+    /* ステータス */
+    --success: #4CAF50;
+    --warning: #FFC107;
+    --error: #F44336;
+    --info: #2196F3;
+
+    /* タイポグラフィ */
+    --font-primary: 'Noto Sans JP', sans-serif;
+    --font-secondary: 'Inter', sans-serif;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+
+    /* スペーシング */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    /* レイヤー */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 8px 24px rgba(255, 105, 180, 0.12);
+    --blur-backdrop: blur(10px);
+
+    /* レスポンシブブレークポイント */
+    --bp-mobile: 320px;
+    --bp-tablet: 768px;
+    --bp-desktop: 1024px;
+    --bp-wide: 1440px;
+}
+
+/* ベースタイポグラフィ ------------------------------------------------ */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.3;
+}
+
+p {
+    margin-bottom: var(--space-md);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* レイアウトユーティリティ -------------------------------------------- */
+.container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-lg);
+    text-align: left;
+}
+
+.masonry {
+    column-count: 4;
+    column-gap: var(--space-lg);
+}
+
+@media (max-width: 1024px) {
+    .masonry {
+        column-count: 3;
+    }
+}
+
+@media (max-width: 768px) {
+    .masonry {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .masonry {
+        column-count: 1;
+    }
+}
+
+/* 共通ボタン ------------------------------------------------------------ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: var(--text-base);
+    font-weight: 600;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    text-decoration: none;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(33, 150, 243, 0.4);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--secondary), #6634ff);
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 105, 180, 0.08);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* バッジ & タグ --------------------------------------------------------- */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.badge-new {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.badge-popular {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.badge-limited {
+    background: var(--accent);
+    color: var(--gray-900);
 }
 
 /* ヘッダー */

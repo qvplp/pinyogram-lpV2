@@ -1,24 +1,106 @@
-<header class="site-header" data-version="v1">
-  <div class="header-inner">
-    <a href="/" class="brand-logo-link">
-      <img src="/assets/images/logo/pinyologo.webp" alt="ぴによぐらむ撮影会" class="brand-logo">
-    </a>
-    
-    <a href="/" class="brand-text-link">
-      <span class="brand-text">ぴによぐらむ撮影会</span>
-    </a>
-    
-    <!-- ナビゲーションメニュー -->
-    <nav class="main-nav" aria-label="メインナビゲーション">
-      <a href="/event/index.html" data-match="/event/">撮影会イベント</a>
-      <a href="/contest/contest.html" data-match="/contest/">フォトコンテスト</a>
-    </nav>
-    
-    <!-- ハンバーガーメニューボタン -->
+<header class="site-header" data-version="v2">
+  <!-- デスクトップヘッダー -->
+  <div class="header-desktop">
+    <div class="header-container">
+      <a href="/" class="header-logo" aria-label="ぴにょぐらむ撮影会 ホーム">
+        <img src="/assets/images/logo/pinyologo.webp" alt="ぴにょぐらむ撮影会" class="logo-image">
+        <span class="logo-text">ぴにょぐらむ撮影会</span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="/" class="nav-link" data-match="/">ホーム</a>
+        <a href="/models/index.html" class="nav-link" data-match="/models">モデル</a>
+        <a href="/event/index.html" class="nav-link" data-match="/event/">イベント</a>
+        <a href="/contest/contest.html" class="nav-link" data-match="/contest/">コンテスト</a>
+        <a href="/gallery/index.html" class="nav-link" data-match="/gallery">ギャラリー</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-search" role="search">
+          <label for="global-search" class="visually-hidden">サイト内検索</label>
+          <input id="global-search" type="search" placeholder="モデル名やタグを検索..." class="search-input">
+          <button class="search-button" type="button" aria-label="検索">
+            <i class="fas fa-search" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="header-user" data-state="logged-out">
+          <button class="btn btn-outline btn-login" type="button">ログイン</button>
+
+          <div class="user-menu" data-state="logged-in">
+            <button class="user-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+              <img src="/images/avatar-placeholder.png" alt="ユーザーアイコン" class="user-avatar">
+              <span class="user-name">ゲスト</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a href="/mypage" role="menuitem">マイページ</a>
+              <a href="/settings" role="menuitem">設定</a>
+              <a href="/logout" role="menuitem">ログアウト</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- モバイルヘッダー -->
+  <div class="header-mobile">
     <button class="hamburger-menu" aria-label="メニューを開く" aria-expanded="false">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
+    <a href="/" class="logo-mobile" aria-label="ぴにょぐらむ撮影会 ホーム">
+      <img src="/assets/images/logo/pinyologo.webp" alt="ぴにょぐらむ撮影会">
+    </a>
+    <div class="mobile-actions">
+      <button class="search-toggle" type="button" aria-label="検索を開く">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </button>
+      <button class="user-toggle-mobile" type="button" aria-label="ユーザーメニューを開く">
+        <i class="fas fa-user" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- モバイルドロワー -->
+  <div class="mobile-backdrop" hidden></div>
+
+  <div class="mobile-drawer" data-drawer="menu" hidden>
+    <div class="drawer-header">
+      <span>メニュー</span>
+      <button class="drawer-close" type="button" aria-label="メニューを閉じる">×</button>
+    </div>
+    <nav class="drawer-nav" aria-label="モバイルナビゲーション">
+      <a href="/" class="nav-link" data-match="/">ホーム</a>
+      <a href="/models/index.html" class="nav-link" data-match="/models">モデル</a>
+      <a href="/event/index.html" class="nav-link" data-match="/event/">イベント</a>
+      <a href="/contest/contest.html" class="nav-link" data-match="/contest/">コンテスト</a>
+      <a href="/gallery/index.html" class="nav-link" data-match="/gallery">ギャラリー</a>
+    </nav>
+  </div>
+
+  <div class="mobile-drawer" data-drawer="search" hidden>
+    <div class="drawer-header">
+      <span>検索</span>
+      <button class="drawer-close" type="button" aria-label="検索を閉じる">×</button>
+    </div>
+    <form class="mobile-search" role="search">
+      <label for="mobile-search-input" class="visually-hidden">検索キーワード</label>
+      <input id="mobile-search-input" type="search" placeholder="モデル名やタグを検索...">
+      <button type="submit" class="btn btn-primary">検索</button>
+    </form>
+  </div>
+
+  <div class="mobile-drawer" data-drawer="user" hidden>
+    <div class="drawer-header">
+      <span>アカウント</span>
+      <button class="drawer-close" type="button" aria-label="ユーザーメニューを閉じる">×</button>
+    </div>
+    <div class="mobile-user">
+      <button class="btn btn-primary btn-block" type="button">ログイン</button>
+      <a href="/register" class="btn btn-outline btn-block">新規登録</a>
+    </div>
   </div>
 </header>
